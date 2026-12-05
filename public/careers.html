@@ -235,6 +235,85 @@
       }).join('');
   }
 
+  // ---- JobPosting structured data (schema.org), so Google can surface
+  // these roles directly in Google Jobs / job search results, separate
+  // from (and in addition to) any paid Ads campaign driving traffic here.
+  function mapEmploymentType(type) {
+    var t = (type || '').toLowerCase();
+    if (t.indexOf('full') > -1) return 'FULL_TIME';
+    if (t.indexOf('part') > -1) return 'PART_TIME';
+    if (t.indexOf('contract') > -1) return 'CONTRACTOR';
+    if (t.indexOf('temp') > -1) return 'TEMPORARY';
+    if (t.indexOf('intern') > -1) return 'INTERN';
+    if (t.indexOf('volunteer') > -1) return 'VOLUNTEER';
+    if (t.indexOf('per diem') > -1) return 'PER_DIEM';
+    return 'OTHER';
+  }
+
+  function jobDescriptionHtml(desc) {
+    // Google requires the description field as HTML, not plain text —
+    // escape it first (consistent with how it's rendered on-page), then
+    // turn the plain-text line breaks our admin textarea stores into <br>.
+    return escapeHtml(desc || '').replace(/\n/g, '<br>');
+  }
+
+  function renderJobPostingSchema(postings) {
+    // Clear out any previously injected tags first, in case this ever runs
+    // more than once on the same page load.
+    document.querySelectorAll('script.job-posting-schema').forEach(function (el) { el.remove(); });
+
+    var now = new Date();
+    // There's no "closing date" stored per posting — a posting simply stops
+    // being returned by the API once its status is set to closed. So rather
+    // than guess a fixed expiration up front, each page load declares the
+    // listing valid for the next 90 days from right now. As long as the
+    // posting stays open, Google will keep seeing a fresh, forward-looking
+    // validThrough every time it recrawls; the moment it's marked closed it
+    // disappears from the API response (and this markup) entirely.
+    var validThrough = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000).toISOString();
+
+    postings.forEach(function (p) {
+      if (p.status === 'general') return; // Not a specific opening — nothing to mark up.
+      var datePosted = p.createdAt ? p.createdAt.slice(0, 10) : now.toISOString().slice(0, 10);
+      var jobPosting = {
+        '@context': 'https://schema.org/',
+        '@type': 'JobPosting',
+        title: p.title,
+        description: jobDescriptionHtml(p.description),
+        identifier: {
+          '@type': 'PropertyValue',
+          name: "Young's Collision Center",
+          value: p.id
+        },
+        datePosted: datePosted,
+        validThrough: validThrough,
+        employmentType: mapEmploymentType(p.type),
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: "Young's Collision Center",
+          sameAs: 'https://youngscollisioncenter.com',
+          logo: 'https://youngscollisioncenter.com/assets/logo/Youngs_Logo_Horizontal.svg'
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: '940 Kinzler Ave.',
+            addressLocality: 'Lancaster',
+            addressRegion: 'OH',
+            postalCode: '43130',
+            addressCountry: 'US'
+          }
+        }
+      };
+      var script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.className = 'job-posting-schema';
+      script.textContent = JSON.stringify(jobPosting);
+      document.head.appendChild(script);
+    });
+  }
+
   fetch('/api/careers/postings')
     .then(function (res) { return res.json(); })
     .then(function (data) {
@@ -243,6 +322,7 @@
       if (generalNote) generalNote.style.display = (data.settings && data.settings.acceptGeneral) ? '' : 'none';
       renderPostings(data.postings || []);
       populatePostingSelect(data.postings || []);
+      renderJobPostingSchema(data.postings || []);
     })
     .catch(function () {
       postingsEl.innerHTML = '<p class="text-gray">Openings are temporarily unavailable &mdash; please call us at (740) 653-2431.</p>';
