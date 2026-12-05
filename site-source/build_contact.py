@@ -35,7 +35,7 @@ FORM_HTML = f'''<div class="form-card">
     <button type="submit" class="btn btn-primary btn-block">Send Message</button>
     <div id="formStatus" class="form-status"></div>
     <p class="form-note">Prefer to talk it through? Call us directly at
-      <a href="tel:{PHONE_TEL}" style="color:var(--red);font-weight:700;">{PHONE_DISPLAY}</a>.</p>
+      <a href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});" style="color:var(--red);font-weight:700;">{PHONE_DISPLAY}</a>.</p>
   </form>
 </div>'''
 
@@ -59,7 +59,7 @@ body = f'''
         <ul class="info-list">
           <li>
             <div class="ico">&#9742;</div>
-            <div><strong>Call Us</strong><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></div>
+            <div><strong>Call Us</strong><a href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">{PHONE_DISPLAY}</a></div>
           </li>
           <li>
             <div class="ico">&#9993;</div>

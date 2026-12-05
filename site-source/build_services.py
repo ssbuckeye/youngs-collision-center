@@ -69,7 +69,7 @@ body = f'''
     <h2>Not Sure What You Need? Just Ask.</h2>
     <p>Bring it in for a free estimate &mdash; we'll walk you through your options, no pressure.</p>
     <div class="hero-ctas" style="justify-content:center;">
-      <a class="btn btn-primary" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
+      <a class="btn btn-primary" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call {PHONE_DISPLAY}</a>
       <a class="btn btn-outline" href="contact.html">Request a Free Estimate</a>
     </div>
   </div>

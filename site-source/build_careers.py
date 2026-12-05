@@ -45,7 +45,7 @@ FORM_HTML = '''<div class="form-card" id="applySection">
     <button type="submit" class="btn btn-primary btn-block">Submit Application</button>
     <div id="careersFormStatus" class="form-status"></div>
     <p class="form-note">Questions first? Call us at
-      <a href="tel:{phone_tel}" style="color:var(--red);font-weight:700;">{phone_display}</a>.</p>
+      <a href="tel:{phone_tel}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});" style="color:var(--red);font-weight:700;">{phone_display}</a>.</p>
   </form>
 </div>'''.format(phone_tel=PHONE_TEL, phone_display=PHONE_DISPLAY)
 

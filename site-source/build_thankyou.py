@@ -11,7 +11,7 @@ body = f'''
     <p class="text-gray">Your submission has been received. We'll get back to you shortly &mdash; if
       it's urgent, give us a call and we'll pick up.</p>
     <div class="hero-ctas" style="justify-content:center;">
-      <a class="btn btn-primary" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
+      <a class="btn btn-primary" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call {PHONE_DISPLAY}</a>
       <a class="btn btn-outline-dark" href="index.html">Back to Home</a>
     </div>
   </div>

@@ -105,7 +105,7 @@ body = f'''
           <button type="submit" class="btn btn-primary btn-block">Submit Authorization</button>
           <div id="formStatus" class="form-status"></div>
           <p class="form-note">Questions about this form? Call us at
-            <a href="tel:{PHONE_TEL}" style="color:var(--red);font-weight:700;">{PHONE_DISPLAY}</a>.</p>
+            <a href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});" style="color:var(--red);font-weight:700;">{PHONE_DISPLAY}</a>.</p>
         </form>
       </div>
     </div>
