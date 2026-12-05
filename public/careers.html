@@ -375,7 +375,7 @@ function gtag_report_conversion(url) {
         })
         .then(function (result) {
           if (!result.ok) throw new Error((result.data && result.data.error) || 'Request failed');
-          window.location.href = 'thank-you.html';
+          window.location.href = 'thank-you.html?applied=1';
         })
         .catch(function (err) {
           status.className = 'form-status error';
