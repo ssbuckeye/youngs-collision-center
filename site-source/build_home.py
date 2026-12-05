@@ -47,7 +47,7 @@ body = f'''
       the road right &mdash; backed by a lifetime warranty and a team that treats you like family.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="contact.html">Get a Free Estimate</a>
-      <a class="btn btn-outline" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call {PHONE_DISPLAY}</a>
+      <a class="btn btn-outline" href="tel:{PHONE_TEL}" onclick="return gtag_report_conversion('tel:+17406532431');">Call {PHONE_DISPLAY}</a>
     </div>
   </div>
 </section>
@@ -139,7 +139,7 @@ body = f'''
     <h2>Ready to Get Your Vehicle Looking Like New?</h2>
     <p>Free estimates &mdash; call us or send your info and we'll get right back to you.</p>
     <div class="hero-ctas" style="justify-content:center;">
-      <a class="btn btn-primary" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call {PHONE_DISPLAY}</a>
+      <a class="btn btn-primary" href="tel:{PHONE_TEL}" onclick="return gtag_report_conversion('tel:+17406532431');">Call {PHONE_DISPLAY}</a>
       <a class="btn btn-outline" href="contact.html">Request a Free Estimate</a>
     </div>
   </div>

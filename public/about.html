@@ -10,6 +10,22 @@
 
   gtag('config', 'G-YN4TL01VFG');
 </script>
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Us | Young's Collision Center — Lancaster, Ohio</title>
@@ -33,12 +49,12 @@
           <li><a href="about.html" class="active">About</a></li>
           <li><a href="careers.html">Careers</a></li>
           <li><a href="contact.html">Contact</a></li>
-        <li class="nav-cta"><a class="btn btn-primary btn-block" href="tel:+17406532431" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call (740) 653-2431</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-block" href="tel:+17406532431" onclick="return gtag_report_conversion('tel:+17406532431');">Call (740) 653-2431</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary nav-call" href="tel:+17406532431" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call (740) 653-2431</a>
+    <a class="btn btn-primary nav-call" href="tel:+17406532431" onclick="return gtag_report_conversion('tel:+17406532431');">Call (740) 653-2431</a>
     <div class="header-actions-mobile">
-      <a class="nav-call-icon" href="tel:+17406532431" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});" aria-label="Call (740) 653-2431">&#9742;</a>
+      <a class="nav-call-icon" href="tel:+17406532431" onclick="return gtag_report_conversion('tel:+17406532431');" aria-label="Call (740) 653-2431">&#9742;</a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
     </div>
   </div>
@@ -154,7 +170,7 @@
     <h2>Let's Get Your Vehicle Fixed Right</h2>
     <p>Free estimates, honest rates, and a team that treats you like family.</p>
     <div class="hero-ctas" style="justify-content:center;">
-      <a class="btn btn-primary" href="tel:+17406532431" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call (740) 653-2431</a>
+      <a class="btn btn-primary" href="tel:+17406532431" onclick="return gtag_report_conversion('tel:+17406532431');">Call (740) 653-2431</a>
       <a class="btn btn-outline" href="contact.html#estimate-form">Request a Free Estimate</a>
     </div>
   </div>
@@ -181,7 +197,7 @@
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:+17406532431" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">(740) 653-2431</a></li>
+          <li><a href="tel:+17406532431" onclick="return gtag_report_conversion('tel:+17406532431');">(740) 653-2431</a></li>
           <li><a href="mailto:youngscollision@gmail.com">youngscollision@gmail.com</a></li>
           <li>940 Kinzler Ave.<br>Lancaster, OH 43130</li>
         </ul>

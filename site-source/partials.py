@@ -73,12 +73,12 @@ def header(active):
     <nav class="main-nav" id="mainNav">
       <ul>
         {links_html}
-        <li class="nav-cta"><a class="btn btn-primary btn-block" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call {PHONE_DISPLAY}</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-block" href="tel:{PHONE_TEL}" onclick="return gtag_report_conversion('tel:+17406532431');">Call {PHONE_DISPLAY}</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary nav-call" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call {PHONE_DISPLAY}</a>
+    <a class="btn btn-primary nav-call" href="tel:{PHONE_TEL}" onclick="return gtag_report_conversion('tel:+17406532431');">Call {PHONE_DISPLAY}</a>
     <div class="header-actions-mobile">
-      <a class="nav-call-icon" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});" aria-label="Call {PHONE_DISPLAY}">&#9742;</a>
+      <a class="nav-call-icon" href="tel:{PHONE_TEL}" onclick="return gtag_report_conversion('tel:+17406532431');" aria-label="Call {PHONE_DISPLAY}">&#9742;</a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
     </div>
   </div>
@@ -106,7 +106,7 @@ def footer():
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">{PHONE_DISPLAY}</a></li>
+          <li><a href="tel:{PHONE_TEL}" onclick="return gtag_report_conversion('tel:+17406532431');">{PHONE_DISPLAY}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li>{ADDRESS_LINE1}<br>{ADDRESS_LINE2}</li>
         </ul>

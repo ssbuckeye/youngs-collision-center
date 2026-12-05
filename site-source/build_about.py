@@ -114,7 +114,7 @@ body = f'''
     <h2>Let's Get Your Vehicle Fixed Right</h2>
     <p>Free estimates, honest rates, and a team that treats you like family.</p>
     <div class="hero-ctas" style="justify-content:center;">
-      <a class="btn btn-primary" href="tel:{PHONE_TEL}" onclick="gtag('event', 'conversion', {'send_to': 'AW-1010983202/Jw8KCI_o-cUdEKLCieID', 'value': 1.0, 'currency': 'USD'});">Call {PHONE_DISPLAY}</a>
+      <a class="btn btn-primary" href="tel:{PHONE_TEL}" onclick="return gtag_report_conversion('tel:+17406532431');">Call {PHONE_DISPLAY}</a>
       <a class="btn btn-outline" href="contact.html">Request a Free Estimate</a>
     </div>
   </div>
